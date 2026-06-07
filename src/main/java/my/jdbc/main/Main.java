@@ -18,10 +18,10 @@ public class Main {
 		
 		
 		
-		Employee vikas = new Employee(11, "Vishal", "male", 43433);
+		Employee vikas = new Employee(11, "Vikas", "male", 43433);
 		
 		
-		DriverManager.getConnection("jdbc:mysql://localhost:3306/java17", "root", "root").createStatement().executeUpdate("insert into employee values("+vikas.getId()+",'"+vikas.getName()+"','male',70000)");
+		DriverManager.getConnection("jdbc:mysql://localhost:3306/java17", "root", "root").createStatement().executeUpdate("insert into employee values("+vikas.getId()+",'"+vikas.getName()+"','"+vikas.getGender()+"',"+vikas.getSalary()+")");
 		
 		System.out.println("Main.main()");
 	}
