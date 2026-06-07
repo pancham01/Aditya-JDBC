@@ -1,27 +1,30 @@
 package my.jdbc.main;
 
-import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.util.Scanner;
 
+import my.jdbc.dao.EmployeeDao;
+import my.jdbc.dao.EmployeeDaoImpl;
 import my.jdbc.entity.Employee;
 
 public class Main {
 
 	public static void main(String[] args) throws SQLException {
+		EmployeeDao edao = new EmployeeDaoImpl();
 		
-		Scanner sc = new Scanner(System.in);
-//		Employee vishal = new Employee();
-//		
-//		vishal.setName(sc.nextLine());
+		Employee emp = new Employee(13, "Vishal", "male", 654654);
 		
+//		edao.saveEmployee(emp);
 		
-		
-		
-		Employee vikas = new Employee(11, "Vikas", "male", 43433);
+//		edao.updateEmployee(emp);
 		
 		
-		DriverManager.getConnection("jdbc:mysql://localhost:3306/java17", "root", "root").createStatement().executeUpdate("insert into employee values("+vikas.getId()+",'"+vikas.getName()+"','"+vikas.getGender()+"',"+vikas.getSalary()+")");
+//		edao.deleteEmployeeById(13);
+		
+//		edao.printAllEmployees();
+		
+		
+		System.out.println(edao.getEmpById(10));
+		
 		
 		System.out.println("Main.main()");
 	}
