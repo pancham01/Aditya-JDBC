@@ -1,31 +1,27 @@
 package my.jdbc.main;
 
-import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.util.Scanner;
 
 import my.jdbc.entity.Employee;
 
 public class Main {
 
 	public static void main(String[] args) throws SQLException {
-
-		Employee vishal = new Employee(7, "Vishal", "male", 43433);
+		
+		Scanner sc = new Scanner(System.in);
+//		Employee vishal = new Employee();
+//		
+//		vishal.setName(sc.nextLine());
 		
 		
-//		URL --> jdbc:mysql://localhost:3306/java17
-//		USERNAME --> root
-//		PASSWORD --> root
 		
-//			DriverManager.getConnection("URL", "USERNAME", "PASSWORD");
 		
-//		1.
-		Connection connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/java17", "root", "root");
-//		2.
-		Statement statement = connection.createStatement();
+		Employee vikas = new Employee(11, "Vishal", "male", 43433);
 		
-		statement.executeUpdate("insert into employee values(8,'Vinayak','male',70000)");
+		
+		DriverManager.getConnection("jdbc:mysql://localhost:3306/java17", "root", "root").createStatement().executeUpdate("insert into employee values("+vikas.getId()+",'"+vikas.getName()+"','male',70000)");
 		
 		System.out.println("Main.main()");
 	}
